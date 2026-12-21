@@ -1,4 +1,4 @@
-_VERSION = '261127.01';
+_VERSION = '261221.01';
 _DEBUG_PREFIX = `[Utils v${_VERSION}]`
 
 console.debug(`${_DEBUG_PREFIX} Loaded`);
@@ -602,7 +602,7 @@ function getCleanUrl(urlStr=undefined, search=false) {
   switch (KNOWN_SITE) {
     case 'AMAZON':  cleanUrl = amazon_getCleanUrl(); break;
     case 'IMDB':    params.delete(IMDB_UNCLEAN_PARAM); break;
-    case 'YOUTUBE': cleanUrl = youtube_getVideoData().url; break;
+    case 'YOUTUBE': cleanUrl = youtube_getCleanUrl(); break;
   }
 
   if (!search && url.search) url.search = params.toString();
@@ -1026,6 +1026,22 @@ function youtube_cleanTitle(title) {
   title = cleanString(title);
   title = convertUpperCaseWords(title);
   return title;
+}
+
+
+function youtube_getCleanUrl() {
+  debug('youtube_getCleanUrl');
+
+  let url;
+  try {
+    url = youtube_getVideoData().url;
+  } catch (error) {
+    debug('youtube_getCleanUrl', 'ERROR:', error);
+    url = youtube_toShortVideoUrl(window.location.href);
+  }
+
+  debug('youtube_getCleanUrl', 'return', url);
+  return url;
 }
 
 
