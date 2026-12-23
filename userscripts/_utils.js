@@ -1,4 +1,4 @@
-_VERSION = '261221.01';
+_VERSION = '261222.01';
 _DEBUG_PREFIX = `[Utils v${_VERSION}]`
 
 console.debug(`${_DEBUG_PREFIX} Loaded`);
@@ -608,7 +608,7 @@ function getCleanUrl(urlStr=undefined, search=false) {
   if (!search && url.search) url.search = params.toString();
   if (!cleanUrl) cleanUrl = url.toString();
 
-  // debug('getCleanUrl', 'return', cleanUrl);
+  debug('getCleanUrl', 'return', cleanUrl);
   return cleanUrl;
 }
 
@@ -1032,13 +1032,16 @@ function youtube_cleanTitle(title) {
 function youtube_getCleanUrl() {
   debug('youtube_getCleanUrl');
 
-  let url;
-  try {
-    url = youtube_getVideoData().url;
-  } catch (error) {
-    debug('youtube_getCleanUrl', 'ERROR:', error);
-    url = youtube_toShortVideoUrl(window.location.href);
-  }
+  const url = youtube_toShortVideoUrl(window.location.href);
+  if (url.includes('accounts.youtube.com')) return false;
+
+  // let url;
+  // try {
+  //   url = youtube_getVideoData().url;
+  // } catch (error) {
+  //   debug('youtube_getCleanUrl', 'ERROR:', error);
+  //   url = youtube_toShortVideoUrl(window.location.href);
+  // }
 
   debug('youtube_getCleanUrl', 'return', url);
   return url;
