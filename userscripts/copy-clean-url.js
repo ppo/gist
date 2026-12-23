@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Copy Clean URL
 // @description  Copy the clean URL to clipboard.
-// @version      261105.01
+// @version      261222.01
 // @namespace    ppo
 // @author       Pascal Polleunus <https://pascal.polleunus.be>
 // @match        *://*/*
@@ -23,7 +23,7 @@ function main() {
   const url = getCleanUrl();
 
   debug('main', 'result', url);
-  copyToClipboard(url);
+  if (url) copyToClipboard(url);
 }
 
 
