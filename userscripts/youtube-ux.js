@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube UX
 // @description  Improve YouTube UX.
-// @version      261227.01
+// @version      261227.02
 // @namespace    ppo
 // @author       Pascal Polleunus <https://pascal.polleunus.be>
 // @match        *://www.youtube.com/*
@@ -31,8 +31,8 @@ function fixEscape() {
 }
 
 
-function fixKeyboardLeyout() {
-  debug('fixKeyboardLeyout');
+function fixKeyboardLayout() {
+  debug('fixKeyboardLayout');
 
   // BUG FIX: `<` (slower) and `.` (next frame) don't work on a Belgian Apple keyboard.
   // YouTube checks `keyCode` + `shiftKey`, not the character typed, and assumes a US layout, where
@@ -60,7 +60,7 @@ function main() {
   // when each one runs relative to YouTube's own listeners, which depends on its target and phase:
   // an event goes down from `window` to the focused element (capture), then back up (bubble).
   fixEscape();
-  fixKeyboardLeyout();
+  fixKeyboardLayout();
 }
 
 
