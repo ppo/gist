@@ -1,5 +1,5 @@
 # Define coding styles for editors.
-# v261124.1
+# v261225.1
 #
 # Doc: https://editorconfig.org/#file-format-details
 # Ref: https://github.com/editorconfig/editorconfig/wiki/EditorConfig-Properties
@@ -41,6 +41,7 @@ indent_style = tab
 # MARKDOWN
 [*.{md,mdx}]
 indent_size = 4
+max_line_length = unset
 trim_trailing_whitespace = false
 
 # MINIFIED FILES (should NOT/NEVER be changed!)
